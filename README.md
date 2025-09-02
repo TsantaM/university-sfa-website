@@ -70,7 +70,7 @@ Better-auth – Simple authentication management for Next.js
 🚀 Getting Started
 
 1. Clone the repository
-   git clone <repository-url>
+   git clone https://github.com/TsantaM/university-sfa-website.git
    cd saint-francis-university
 
 2. Install dependencies
