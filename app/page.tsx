@@ -1,6 +1,8 @@
 'use server'
 
+import AboutUsSection from "@/components/elements/landing/about-us-section";
 import HeroSection from "@/components/elements/landing/hero-section";
+import UniversityStats from "@/components/elements/landing/university-stats";
 import { getUser } from "@/src/actions/getUserSession";
 
 export default async function Home() {
@@ -9,6 +11,9 @@ export default async function Home() {
     <>
 
       <HeroSection/>
+      <UniversityStats/>
+      <AboutUsSection
+      />
 
     </>
 

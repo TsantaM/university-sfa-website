@@ -13,15 +13,16 @@ export default function HeroSection() {
     const { headerHeight } = useHeaderHeigth()
 
     return (
-        <section className="relative overflow-hidden flex items-center text-center p-10" style={{minHeight: `calc(100vh - ${headerHeight}px)`}}>
+        <section className="relative overflow-hidden flex items-center justify-center text-center p-10" style={{ minHeight: `calc(100vh - ${headerHeight}px)` }}>
             <Spotlight />
-            <div className="relative z-10 flex flex-col justify-start gap-5">
-                <h1 className="flex flex-col text-left text-7xl"><span className="text-xl">{`Welcome to`}</span><AuroraText className="font-bold">University SFA</AuroraText></h1>
-                <p className="text-left text-lg max-w-2xl text-muted-foreground">
-                    Lorem ipsum dolor sit amet, <Highlighter action="underline" color="#FF9800"><span className="text-foreground">consectetur adipisicing elit</span></Highlighter>. Omnis ducimus praesentium voluptates laborum debitis veniam ea consectetur, quia consequuntur atque, amet sit magni recusandae totam suscipit architecto dolorem numquam hic.
+            <div className="relative z-10 flex flex-col justify-center items-center gap-5">
+                <h1 className="flex flex-col text-center text-8xl lg:text-9xl"><span className="text-2xl">{`Welcome to`}</span><AuroraText className="font-bold">University SFA</AuroraText></h1>
+                <p className="text-center text-lg max-w-2xl text-muted-foreground">
+                    At <Highlighter action="underline" color="#FF9800"><span className="text-foreground">Saint François d’Assise University</span></Highlighter>, we are committed to fostering intellectual growth, ethical leadership, and a lifelong passion for learning. Our diverse programs span the Social Sciences, Humanities, and Ecclesiastical Studies, offering students the opportunity to explore a wide range of academic disciplines.
                 </p>
-                <div className="grid grid-cols-2 gap-3 w-full">
+                <div className="grid grid-cols-2 gap-3 w-[75%] lg:w-[50%]">
                     <RainbowButton variant='outline' asChild><Link href='/'>Learn More</Link></RainbowButton>
+                    <RainbowButton variant='default' asChild><Link href='/'>Candidate</Link></RainbowButton>
                 </div>
             </div>
         </section>

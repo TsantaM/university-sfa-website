@@ -31,9 +31,13 @@ export default function Header() {
             href: '/'
         },
         {
+            name: 'Formations',
+            href: '/'
+        },
+        {
             name: 'About',
             href: '/'
-        }
+        },
     ]
 
 
@@ -53,52 +57,52 @@ export default function Header() {
 
             <div className="flex items-center gap-3">
                 <AnimatedThemeToggler />
-                            {
-                                session.data && session.data.user ?
-                                    <Suspense fallback={<Skeleton />}>
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger>
-                                                <Button variant='outline' asChild className="p-0">
-                                                    <Avatar>
-                                                        {
-                                                            session.data.user.image != undefined && <AvatarImage src={session.data.user.image} className="size-5" alt={session.data.user.name} />
-                                                        }
-                                                        <AvatarFallback>{session.data.user.name[0].toUpperCase()}</AvatarFallback>
-                                                    </Avatar>
-                                                </Button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent align="end">
-                                                <DropdownMenuItem asChild>
-                                                    <Link className="flex items-center gap-3" href='/dashboard'>
-                                                        <User2 />
-                                                        Account
-                                                    </Link>
-                                                </DropdownMenuItem>
-                                                <DropdownMenuItem>
-                                                    <form className='w-full'>
-                                                        <button className='w-full flex items-center gap-3' formAction={() => {
-                
-                                                            authClient.signOut()
-                
-                                                            router.push('/auth/sign-in')
-                                                        }}>
-                                                            <LogOutIcon /> Log out
-                                                        </button>
-                                                    </form>
-                                                </DropdownMenuItem>
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    </Suspense>
-                
-                                    : <>
-                                        <Button asChild variant='outline'>
-                                            <Link href='/auth/sign-in'>Log In</Link>
-                                        </Button>
-                                        <Button asChild>
-                                            <Link href='/auth/sign-up'>Register</Link>
-                                        </Button>
-                                    </>
-                            }
+                {
+                    session.data && session.data.user ?
+                        <Suspense fallback={<Skeleton />}>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger>
+                                    <Button variant='outline' asChild className="p-0">
+                                        <Avatar>
+                                            {
+                                                session.data.user.image != undefined && <AvatarImage src={session.data.user.image} className="size-5" alt={session.data.user.name} />
+                                            }
+                                            <AvatarFallback>{session.data.user.name[0].toUpperCase()}</AvatarFallback>
+                                        </Avatar>
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                    <DropdownMenuItem asChild>
+                                        <Link className="flex items-center gap-3" href='/dashboard'>
+                                            <User2 />
+                                            Account
+                                        </Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem>
+                                        <form className='w-full'>
+                                            <button className='w-full flex items-center gap-3' formAction={() => {
+
+                                                authClient.signOut()
+
+                                                router.push('/auth/sign-in')
+                                            }}>
+                                                <LogOutIcon /> Log out
+                                            </button>
+                                        </form>
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </Suspense>
+
+                        : <>
+                            <Button asChild variant='outline'>
+                                <Link href='/auth/sign-in'>Log In</Link>
+                            </Button>
+                            <Button asChild>
+                                <Link href='/auth/sign-up'>Register</Link>
+                            </Button>
+                        </>
+                }
                 <DropdownMenu>
                     <DropdownMenuTrigger className="md:hidden" asChild>
                         <Button variant='outline'>

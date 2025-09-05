@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import Header from "@/components/elements/header/Header";
 import TanstackProvider from "../src/providers/queryClientProvider";
+import { ScrollProgress } from "@/src/components/magicui/scroll-progress";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,6 +34,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <TanstackProvider>
             <Header />
+            <ScrollProgress/>
             {children}
           </TanstackProvider>
         </ThemeProvider>
